@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { useUI } from './ui.jsx';
 import { IMG, nav, topbar } from '../data/site.jsx';
+import { FESTIVE, HolidayBar, LightString, SantaHat } from './Christmas.jsx';
 
 function Dropdown({ icon, label, items }) {
   return (
@@ -63,8 +64,9 @@ function MainBar({ sticky = false }) {
   return (
     <div className="container-wide">
       <div className={`flex items-center justify-between gap-6 ${sticky ? 'h-[95px]' : 'h-[80px] xl:h-[106px]'}`}>
-        <a href="/" className="shrink-0" aria-label="TheJordans home">
+        <a href="/" className={`shrink-0 ${FESTIVE ? 'xmas-logo' : ''}`} aria-label="TheJordans home">
           <img src={IMG('logo.webp')} alt="TheJordans" width="163" height="40" className="h-9 w-auto xl:h-[42px]" />
+          {FESTIVE && <SantaHat className="xmas-hat" />}
         </a>
 
         <nav aria-label="Main" className="mr-auto hidden rounded-md xl:ml-[22px] border border-line bg-mist px-4 lg:block">
@@ -125,8 +127,10 @@ export default function Header() {
 
   return (
     <header>
+      {FESTIVE && <HolidayBar />}
       <TopBar />
       <MainBar />
+      {FESTIVE && <LightString />}
       <div
         className={`fixed inset-x-0 top-0 z-50 bg-white shadow-[0_6px_30px_rgb(17_25_78/0.08)] transition-transform duration-500 ${
           stuck ? 'translate-y-0' : '-translate-y-full'

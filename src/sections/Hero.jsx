@@ -3,6 +3,7 @@ import Icon from '../components/Icon.jsx';
 import { ArrowLink, CutButton, Reveal, useUI } from '../components/ui.jsx';
 import { company, getStarted, hero, heroStats } from '../data/site.jsx';
 import { goToTracking } from '../lib/navigation.js';
+import { Baubles, FESTIVE, HeroGreeting } from '../components/Christmas.jsx';
 
 function TrackCard() {
   const [code, setCode] = useState('');
@@ -74,6 +75,7 @@ export default function Hero() {
           style={{ backgroundImage: `url(${hero.image})` }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-navy-900/70 via-navy-900/25 to-transparent" aria-hidden="true" />
+          {FESTIVE && <Baubles />}
           <div className="relative flex min-h-[500px] flex-col px-5 pt-5 pb-14 sm:min-h-[560px] sm:px-8 lg:px-12 xl:min-h-[619px] xl:pt-[31px] xl:pr-[30px] xl:pb-[130px] xl:pl-[75px]">
             <div className="flex items-center justify-end gap-5 text-white">
               <p className="font-heading text-[15px] opacity-90 sm:text-[18px]">
@@ -96,6 +98,7 @@ export default function Hero() {
             </div>
 
             <div className="mt-10 max-w-[640px] sm:mt-14 xl:mt-[64px]">
+              {FESTIVE && <HeroGreeting />}
               <Reveal as="h1" delay={150} className="max-w-[560px] text-[32px] leading-[1.18] break-words xs:text-[38px] font-semibold text-white sm:text-[48px] xl:text-[55px] xl:leading-[65px]">
                 {hero.title}
               </Reveal>

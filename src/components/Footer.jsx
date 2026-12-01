@@ -4,6 +4,7 @@ import { Socials } from './Overlays.jsx';
 import { CutButton } from './ui.jsx';
 import { IMG, company, footer } from '../data/site.jsx';
 import { subscribe } from '../lib/publicApi.js';
+import { FESTIVE, SnowCap } from './Christmas.jsx';
 
 function Newsletter() {
   const [email, setEmail] = useState('');
@@ -51,6 +52,7 @@ function Newsletter() {
 export default function Footer() {
   return (
     <footer className="bg-navy text-white/80">
+      {FESTIVE && <SnowCap />}
       <div className="container-x">
         <div className="flex flex-col gap-8 border-b border-white/10 py-[70px] lg:flex-row lg:items-center lg:justify-between lg:py-[95px] lg:pb-[58px]">
           <a href="/" aria-label="TheJordans home">
