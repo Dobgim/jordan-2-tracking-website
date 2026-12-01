@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TheJordans Tracking Flyer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Public+Sans:wght@400..700&display=swap" />
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy: #11194e; --navy2: #0d1340; --royal: #142487; --red: #fe000b; --body: #5c677b; --line: #e8e8ee; --mist: #f1f2f6; --green: #16a34a; }
+  html, body { width: 1080px; height: 1350px; background: #fff; }
+  body { font-family: 'Public Sans', sans-serif; color: var(--navy); }
+  .flyer { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+  h1, h2, h3, .hd { font-family: 'Geologica', sans-serif; }
+
+  /* ---------- top: photo + navy diagonal ---------- */
+  .photo { position: absolute; inset: 0 0 auto 0; height: 600px; background: url(h3-3.webp) 70% 40% / auto 640px no-repeat, var(--navy2);
+           clip-path: polygon(0 0, 100% 0, 100% 470px, 0 590px); }
+  .navy  { position: absolute; inset: 0 0 auto 0; height: 600px;
+           background: linear-gradient(160deg, #1b2a8f 0%, var(--navy) 45%, var(--navy2) 100%);
+           clip-path: polygon(0 0, 720px 0, 570px 554px, 0 590px); }
+  .navy::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 10% 15%, rgb(255 255 255 / .08), transparent 40%); }
+  .slash { position: absolute; top: 0; left: 0; width: 1080px; height: 600px; pointer-events: none; }
+  .fade  { position: absolute; inset: 0 0 auto 0; height: 600px; background: linear-gradient(90deg, transparent 55%, rgb(13 19 64 / .25));
+           clip-path: polygon(0 0, 100% 0, 100% 470px, 0 590px); }
+
+  .logo { position: absolute; top: 64px; left: 66px; height: 58px; }
+  .pill { position: absolute; top: 166px; left: 64px; display: flex; align-items: center; gap: 12px; padding: 11px 22px 11px 16px; border-radius: 999px;
+          background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .22); color: #fff; font: 700 17px 'Geologica'; letter-spacing: .08em; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgb(34 197 94 / .25); }
+  h1 { position: absolute; top: 222px; left: 62px; color: #fff; font-size: 76px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { position: absolute; top: 418px; left: 64px; width: 480px; color: rgb(255 255 255 / .88); font-size: 23px; line-height: 1.5; }
+
+  /* ---------- phone ---------- */
+  .phone { position: absolute; top: 150px; left: 628px; width: 404px; height: 772px; border-radius: 58px; padding: 14px;
+           background: linear-gradient(145deg, #2a3160, #0b0f2b); transform: rotate(4deg);
+           box-shadow: 0 50px 90px rgb(13 19 64 / .45), inset 0 0 0 2px #444c78; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #fff; }
+  .island { position: absolute; top: 12px; left: 50%; translate: -50% 0; width: 118px; height: 34px; border-radius: 20px; background: #05071a; z-index: 5; }
+  .appbar { display: flex; align-items: center; justify-content: space-between; padding: 52px 22px 12px; border-bottom: 1px solid var(--line); }
+  .appbar img { height: 26px; }
+  .burger { width: 24px; display: grid; gap: 5px; } .burger i { height: 2.5px; border-radius: 2px; background: var(--navy); }
+  .sc { padding: 14px 18px 0; }
+  .tid { font: 600 11.5px 'Geologica'; color: var(--body); letter-spacing: .06em; }
+  .tid b { color: var(--navy); letter-spacing: .02em; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 10px; }
+  .lbl { font: 600 10px 'Geologica'; letter-spacing: .08em; color: #8a93a6; text-transform: uppercase; }
+  .status { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 5px 11px; border-radius: 999px; background: #e9ecfb; color: var(--royal); font: 700 13px 'Geologica'; }
+  .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--royal); }
+  .eta { text-align: right; } .eta b { display: block; margin-top: 7px; font: 700 15px 'Geologica'; }
+  .route { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--mist); display: grid; gap: 8px; }
+  .route b { display: block; margin-top: 2px; font: 700 15px 'Geologica'; }
+
+  .map { position: relative; margin: 12px 0 0; height: 372px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #aad3df; }
+  .tiles { position: absolute; left: 0; top: 0; }
+  .tiles img { position: absolute; width: 256px; height: 256px; filter: saturate(.75) brightness(1.03); }
+  .map svg.route-line { position: absolute; inset: 0; overflow: visible; }
+  .pin { position: absolute; translate: -50% -100%; }
+  .flag { position: absolute; translate: 0 -50%; white-space: nowrap; background: #fff; border-radius: 7px; padding: 4px 8px; box-shadow: 0 4px 12px rgb(0 0 0 / .2);
+          font: 700 9.5px 'Geologica'; color: var(--navy); text-align: center; line-height: 1.25; }
+  .flag small { display: block; font-size: 8px; letter-spacing: .1em; color: var(--red); }
+  .flag.o small { color: var(--navy); }
+  .truck { position: absolute; translate: -50% -50%; width: 34px; height: 34px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 7px rgb(22 163 74 / .25); display: grid; place-items: center; }
+  .ctrl { position: absolute; width: 32px; height: 32px; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .18); display: grid; place-items: center; }
+  .follow { position: absolute; left: 10px; top: 10px; padding: 7px 12px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .2); font: 700 10.5px 'Geologica'; letter-spacing: .04em; }
+  .attr { position: absolute; right: 0; bottom: 0; padding: 1px 6px; background: rgb(255 255 255 / .8); font-size: 8.5px; color: #555; }
+  .prog { margin-top: 12px; display: flex; justify-content: space-between; font-size: 12px; color: var(--body); }
+  .prog b { display: flex; align-items: center; gap: 6px; font: 700 12.5px 'Geologica'; color: var(--navy); }
+  .prog b::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .bar { margin-top: 8px; height: 6px; border-radius: 9px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; width: 55%; height: 100%; background: linear-gradient(90deg, var(--royal), var(--red)); }
+
+  /* ---------- floating card ---------- */
+  .float { position: absolute; top: 590px; left: 420px; display: flex; align-items: center; gap: 16px; padding: 18px 26px 18px 18px; border-radius: 18px; background: #fff;
+           box-shadow: 0 24px 50px rgb(17 25 78 / .18); z-index: 3; }
+  .float .ic { width: 50px; height: 50px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+  .float b { display: block; font: 700 24px 'Geologica'; color: var(--red); }
+  .float span { font: 600 18px 'Geologica'; }
+
+  /* ---------- features ---------- */
+  .features { position: absolute; top: 690px; left: 62px; display: grid; gap: 26px; }
+  .feat { display: flex; gap: 20px; align-items: center; }
+  .feat .ic { width: 60px; height: 60px; border-radius: 14px; background: var(--red); display: grid; place-items: center; box-shadow: 0 10px 22px rgb(254 0 11 / .25); }
+  .feat h3 { font-size: 25px; font-weight: 600; }
+  .feat p { margin-top: 2px; font-size: 18px; color: var(--body); }
+
+  /* ---------- steps ---------- */
+  .steps { position: absolute; top: 996px; left: 62px; right: 62px; display: grid; grid-template-columns: 1fr 1.18fr 1.18fr; gap: 16px; }
+  .step { display: flex; align-items: center; gap: 16px; height: 82px; padding: 0 20px; border-radius: 14px; background: var(--mist); font: 500 19px/1.3 'Geologica'; }
+  .step i { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 700 17px 'Geologica'; font-style: normal; }
+
+  /* ---------- footer ---------- */
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 248px; background: linear-gradient(100deg, var(--navy2), var(--navy) 50%, var(--royal)); display: flex; align-items: center; gap: 40px; padding: 0 62px; }
+  .foot::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--red); }
+  .qr { flex: none; width: 176px; height: 176px; padding: 14px; border-radius: 18px; background: #fff; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .scan { font: 700 17px 'Geologica'; letter-spacing: .14em; color: #f5c451; }
+  .url { margin-top: 6px; font: 700 47px 'Geologica'; color: #fff; letter-spacing: -.01em; }
+  .contacts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 34px; color: rgb(255 255 255 / .9); font-size: 20px; }
+  .contacts span { display: flex; align-items: center; gap: 10px; }
+  .contacts svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<div class="flyer">
+  <div class="photo"></div>
+  <div class="fade"></div>
+  <div class="navy"></div>
+  <svg class="slash" viewBox="0 0 1080 600"><path d="M720 0L570 554" stroke="#fe000b" stroke-width="9" /><path d="M0 590L540 556" stroke="#fe000b" stroke-width="0" /></svg>
+
+  <img class="logo" src="logo-light.webp" alt="TheJordans" />
+  <div class="pill"><span class="dot"></span>LIVE SHIPMENT TRACKING</div>
+  <h1>Track Your<br />Shipment <em>Live.</em></h1>
+  <p class="lead">See exactly where your package is — every step from pickup to delivery, on a live map.</p>
+
+  <!-- phone -->
+  <div class="phone"><div class="screen">
+    <div class="island"></div>
+    <div class="appbar"><img src="logo.webp" alt="" /><div class="burger"><i></i><i></i><i></i></div></div>
+    <div class="sc">
+      <div class="tid">TRACKING ID&nbsp; <b>TJ-2026-K7Q4M2X</b></div>
+      <div class="row">
+        <div><div class="lbl">Current status</div><span class="status">In Transit</span></div>
+        <div class="eta"><div class="lbl">Estimated delivery</div><b>Thu, 3 Dec 2026</b></div>
+      </div>
+      <div class="route">
+        <div><div class="lbl">From</div><b>Houston, TX, USA</b></div>
+        <div><div class="lbl">To</div><b>Louisville, KY, USA</b></div>
+      </div>
+      <div class="map" id="map">
+        <div class="tiles" id="tiles"></div>
+        <div class="ctrl" style="top:10px;right:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11194e" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></div>
+        <div class="ctrl" style="bottom:22px;right:10px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11194e" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <div class="follow">FOLLOW PACKAGE</div>
+        <div class="attr">© OpenStreetMap contributors</div>
+      </div>
+      <div class="prog"><b>On the move</b><span>55% of the journey</span></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div></div>
+
+  <div class="float">
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+    <div><b>On the move</b><span>Updated in real time</span></div>
+  </div>
+
+  <div class="features">
+    <div class="feat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></div>
+      <div><h3>Live map tracking</h3><p>Watch your package move in real time</p></div></div>
+    <div class="feat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div>
+      <div><h3>Status updates by email</h3><p>Know the moment anything changes</p></div></div>
+    <div class="feat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+      <div><h3>Download your invoice</h3><p>With QR code &amp; barcode</p></div></div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><i>1</i>Visit our website</div>
+    <div class="step"><i>2</i>Enter your tracking number</div>
+    <div class="step"><i>3</i>Follow it live to your door</div>
+  </div>
+
+  <div class="foot">
+    <div class="qr" id="qr"></div>
+    <div>
+      <div class="scan">SCAN OR VISIT TO TRACK NOW</div>
+      <div class="url">thejordanslogistics.com</div>
+      <div class="contacts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+1 (651) 394-2445</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@thejordanslogistics.com</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- QR code (generated with the qrcode package, points to /track)
+  fetch('qr.svg').then(r => r.text()).then(s => (document.getElementById('qr').innerHTML = s));
+
+  // ---- map: OSM tiles at zoom 5, Houston -> Louisville route
+  const Z = 5, W = 256 * 2 ** Z;
+  const proj = ([lat, lng]) => {
+    const s = Math.sin(lat * Math.PI / 180);
+    return [(lng + 180) / 360 * W, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * W];
+  };
+  const pts = [[29.76, -95.37], [30.45, -91.19], [32.3, -90.18], [35.15, -90.05], [36.17, -86.78], [38.25, -85.76]];
+  const map = document.getElementById('map'), mw = map.clientWidth, mh = map.clientHeight;
+  const P = pts.map(proj);
+  const cx = (P[0][0] + P[5][0]) / 2 + 20, cy = (P[0][1] + P[5][1]) / 2 - 4;
+  const ox = cx - mw / 2, oy = cy - mh / 2;
+  const tiles = document.getElementById('tiles');
+  for (let x = 6; x <= 8; x++) for (let y = 11; y <= 13; y++) {
+    const im = new Image(); im.src = `tiles/5-${x}-${y}.png`;
+    im.style.left = x * 256 - ox + 'px'; im.style.top = y * 256 - oy + 'px'; tiles.appendChild(im);
+  }
+  const L = P.map(([x, y]) => [x - ox, y - oy]);
+  const poly = a => a.map(p => p.join(',')).join(' ');
+  // truck sits 55% of the way along the route
+  const seg = L.slice(1).map((p, i) => Math.hypot(p[0] - L[i][0], p[1] - L[i][1]));
+  let want = seg.reduce((a, b) => a + b) * 0.55, k = 0;
+  while (want > seg[k]) want -= seg[k++];
+  const t = want / seg[k], T = [L[k][0] + (L[k + 1][0] - L[k][0]) * t, L[k][1] + (L[k + 1][1] - L[k][1]) * t];
+  const done = [...L.slice(0, k + 1), T], left = [T, ...L.slice(k + 1)];
+  map.insertAdjacentHTML('beforeend', `
+    <svg class="route-line" width="${mw}" height="${mh}">
+      <polyline points="${poly(left)}" fill="none" stroke="#142487" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <polyline points="${poly(done)}" fill="none" stroke="#142487" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="pin" style="left:${L[0][0]}px;top:${L[0][1]}px" width="30" height="38" viewBox="0 0 30 38"><path d="M15 37s13-12.6 13-22A13 13 0 0 0 2 15c0 9.4 13 22 13 22z" fill="#11194e" stroke="#fff" stroke-width="2"/><rect x="9" y="10" width="12" height="9" rx="1.5" fill="#fff"/></svg>
+    <div class="flag o" style="left:${L[0][0] + 20}px;top:${L[0][1] - 20}px"><small>ORIGIN</small>Houston, TX, USA</div>
+    <svg class="pin" style="left:${L[5][0]}px;top:${L[5][1]}px" width="30" height="38" viewBox="0 0 30 38"><path d="M15 37s13-12.6 13-22A13 13 0 0 0 2 15c0 9.4 13 22 13 22z" fill="#fe000b" stroke="#fff" stroke-width="2"/><path d="M11 9v12M11 9h9l-2 3 2 3h-9" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div class="flag" style="left:${L[5][0] - 20}px;top:${L[5][1] - 20}px;translate:-100% -50%"><small>DESTINATION</small>Louisville, KY, USA</div>
+    <div class="truck" style="left:${T[0]}px;top:${T[1]}px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>`);
+</script>
+</body>
+</html>
