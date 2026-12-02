@@ -31,7 +31,7 @@ export const nav = [
   {
     label: 'Policies',
     href: '/policies',
-    children: policies.map((p) => ({ label: p.title, href: `/policies/${p.slug}` })),
+    children: policies.map((p) => ({ label: p.navLabel, href: `/policies#${p.anchor}` })),
   },
   { label: 'Contact Us', href: '/contact' },
 ];
@@ -323,8 +323,8 @@ export const footer = {
   ],
   legal: [
     { label: 'Policies', href: '/policies' },
-    { label: 'Return and Refund Policy', href: '/policies/refunds-claims' },
-    { label: 'Fraud Awareness', href: '/policies/fraud-awareness' },
+    { label: 'Shipping Fees & Refunds', href: '/policies#shipping-fees-refund' },
+    { label: 'Pet Crate Rental & Refunds', href: '/policies#pet-crate-rental' },
   ],
   socials: ['facebook', 'twitter', 'telegram', 'pinterest'],
 };
