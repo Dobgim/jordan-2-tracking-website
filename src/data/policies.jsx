@@ -1,94 +1,94 @@
 /**
  * Customer policies shown under /policies. Each section is a heading plus
- * paragraphs and/or bullet points. Keep the "never ask recipients to pay"
- * promise consistent across every page.
+ * paragraphs and/or bullet points. Keep the no-recipient-payment promise
+ * consistent across every page.
  */
 export const POLICY_UPDATED = '2 December 2026';
 
 export const NEVER_PAY_NOTICE =
-  'TheJordans will never ask the receiver of a shipment to pay a fee, deposit or "insurance" to release, clear or deliver a parcel or pet. All charges are agreed with and paid by the sender at booking.';
+  'TheJordans will never ask the receiver of a shipment to pay a fee, deposit or "insurance" to release, clear or deliver a parcel or pet. All applicable charges, including any crate rental deposit, are disclosed to and agreed with the sender before payment, and are paid through our official payment methods.';
 
 export const policies = [
   {
     slug: 'shipping-fees',
-    title: 'Shipping & Fees Policy',
-    short: 'What you pay, when you pay it, and who pays.',
+    title: 'Shipping Fees and Refund Policy',
+    short: 'How shipping charges are disclosed and when eligible deposits are refunded.',
     icon: 'shield',
     intro:
-      'We believe every customer should know the full cost of a shipment before it leaves our hands. This policy explains how our charges work.',
+      'We are committed to transparent shipping services and making sure customers understand the charges associated with each shipment.',
     sections: [
       {
-        heading: 'All charges are quoted up front',
+        heading: 'Applicable shipping charges',
         body: [
-          'Before you book, we give you a written, itemised quote. It shows each charge, what it is for and the total amount due.',
+          'Depending on the nature and destination of a shipment, additional services or charges may apply. Any applicable fee will be communicated to the customer individually before payment is requested.',
         ],
         points: [
-          'Shipping and handling for the chosen service (air, sea or road)',
-          'Postage, labels and required shipping documents',
-          'Optional shipment insurance, if you choose to add it',
-          'Packaging or crating, if you ask us to provide it',
-          'Customs duties or taxes, where they can be estimated in advance',
+          'Applicable postage, shipping stamps and required shipment documentation',
+          'Shipping insurance selected or required under the applicable shipping agreement',
+          'Account setup services, where applicable and agreed',
         ],
       },
       {
-        heading: 'Who pays',
+        heading: 'Fee disclosure and payment',
         body: [
-          'All charges are paid by the sender (the person or business booking the shipment) at the time of booking, through our official payment methods. You receive a receipt and a tracking number once payment is complete.',
-          'The receiver of a shipment is never asked by TheJordans to pay anything to have it released or delivered. The only exception is import duty or tax charged by a government customs authority, which is paid directly to that authority — never to a TheJordans employee or a personal account.',
+          'Before payment, customers receive an itemized breakdown showing the purpose and amount of each charge, the payment recipient, and the applicable terms. Charges are paid by the sender through the official payment methods shown on the quote or invoice.',
+          'The receiver is never asked to pay TheJordans to release, clear or deliver a shipment. Any government duty or tax is payable directly to the applicable government authority.',
         ],
       },
       {
-        heading: 'No surprise fees while in transit',
+        heading: 'Refund policy',
         body: [
-          'Once a shipment is booked and paid for, we do not add new charges while it is on its way. A shipment is never held back until someone pays an extra "insurance", "clearance", "activation" or "account setup" fee.',
-          'If the sender changes the booking (for example a new address or a faster service), we send a revised written quote to the sender for approval first.',
+          'Any payment expressly identified as a refundable deposit will be refunded according to the agreed refund terms. Where the deposit is conditional on successful delivery, the refund will be initiated after delivery is confirmed, within the processing period stated in those terms.',
+          'Non-refundable charges, including services already provided and third-party expenses, will be clearly identified before payment.',
         ],
       },
       {
-        heading: 'How we accept payment',
+        heading: 'Customer assurance',
         body: [
-          'We only take payment through the methods listed on your official quote or invoice. We never ask for payment in gift cards, cryptocurrency or transfers to a personal account. If anyone asks you to pay that way in our name, do not pay — contact us.',
+          'Please retain your payment receipts and shipment references. Our customer service department can clarify charges and provide information about applicable refunds. Transparency, accountability and customer confidence remain our priorities.',
         ],
       },
     ],
   },
   {
     slug: 'pet-transport',
-    title: 'Pet Transport Policy',
-    short: 'Keeping animals safe, comfortable and legal on the move.',
+    title: 'Pet Shipping Crate Rental and Refund Policy',
+    short: 'Crate requirements, rental deposits and refund terms for pet shipments.',
     icon: 'hand',
     intro:
-      "Your pet's safety and well-being come first. This policy sets out what is needed before an animal can travel with us.",
+      'For the safety, comfort and proper transportation of animals, every pet travelling through our shipping service must be accommodated in an appropriate, airline-approved shipping crate.',
     sections: [
       {
-        heading: 'Travel crate',
-        body: ['Every pet must travel in a suitable crate that meets airline and animal-transport rules (IATA Live Animals Regulations).'],
-        points: [
-          'Big enough for the pet to stand, turn around and lie down naturally',
-          'Sturdy, well ventilated and securely closed',
-          'Fitted with food and water bowls that can be filled from outside',
-          'Labelled with the pet’s name and the sender’s and receiver’s contact details',
-        ],
-      },
-      {
-        heading: 'Using your own crate or ours',
+        heading: 'Mandatory shipping crate requirement',
         body: [
-          'You may supply your own approved crate, or we can supply one. If we supply it, the price is shown on the sender’s itemised quote and paid at booking along with the rest of the shipment. There is no separate crate payment requested later, and the receiver is never asked to pay for the crate.',
+          'Every pet must have a suitable shipping crate that meets applicable airline and animal transportation requirements. This is necessary for the pet’s safety and compliance throughout transportation.',
         ],
       },
       {
-        heading: 'Health and paperwork',
-        points: [
-          'A recent health certificate from a licensed veterinarian',
-          'Up-to-date vaccination records (including rabies where required)',
-          'Any import permits or microchip requirements for the destination',
-        ],
-        body: ['The sender is responsible for providing the following before travel. We will tell you exactly what your route requires when you book.'],
-      },
-      {
-        heading: 'Welfare during transport',
+        heading: 'Shipping crate rental',
         body: [
-          'We only book routes and carriers that accept live animals, avoid extreme temperatures where possible, and keep the sender informed with live tracking from collection to hand-over.',
+          'TheJordans provides shipping crates through a rental arrangement. The sender must pay the applicable refundable crate rental deposit through an official payment method before transportation can proceed. The crate is provided specifically for the duration of the pet’s transportation. The deposit and its terms will be disclosed before payment; the receiver will not be asked to pay it.',
+        ],
+      },
+      {
+        heading: 'Refund policy',
+        body: [
+          'The crate rental deposit is refundable upon successful delivery of the pet to the designated recipient. Once delivery is confirmed, TheJordans will initiate the refund according to the agreed refund processing terms.',
+        ],
+      },
+      {
+        heading: 'Important customer notice',
+        points: [
+          'Shipping crates are required for all applicable pet shipments.',
+          'Crate rental charges and deposit terms will be disclosed before payment.',
+          'The rental deposit is refundable under the stated conditions.',
+          'Customers will receive confirmation of the applicable payment and refund arrangements.',
+        ],
+      },
+      {
+        heading: 'Our commitment',
+        body: [
+          'Your pet’s safety, comfort and well-being are our priority. Our transportation procedures are designed to ensure that every animal receives appropriate care throughout its journey.',
         ],
       },
     ],
@@ -143,7 +143,7 @@ export const policies = [
         heading: 'We will never',
         points: [
           'Ask the receiver of a parcel or pet to pay a fee, deposit or "insurance" to release it',
-          'Ask for a refundable deposit that will be "paid back after delivery"',
+          'Ask the receiver to pay a refundable deposit that will be "paid back after delivery"',
           'Ask for payment in gift cards, cryptocurrency or to a personal bank account',
           'Threaten that a shipment or animal will be returned, destroyed or held unless you pay quickly',
         ],
