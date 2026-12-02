@@ -9,6 +9,7 @@ import TrackPage from './pages/TrackPage.jsx';
 import { AboutPage, ContactPage, HomePage, NewsDetailPage, NewsPage, NotFoundPage, ServicesPage } from './pages/Pages.jsx';
 import { setNavigator } from './lib/navigation.js';
 import { FESTIVE, Snowfall } from './components/Christmas.jsx';
+import ChristmasWelcome from './components/ChristmasWelcome.jsx';
 
 /**
  * Turns every same-site <a href> into client-side navigation (no reload),
@@ -73,6 +74,7 @@ export default function App() {
         <HelpWidget />
         <Overlays />
         {FESTIVE && <Snowfall />}
+        {FESTIVE && <ChristmasWelcome />}
       </UIProvider>
     </BrowserRouter>
   );
