@@ -231,6 +231,17 @@ function MobileMenu() {
                   {n.label}
                   <Icon name="arrowRight" size={15} />
                 </a>
+                {n.children && (
+                  <ul className="-mt-1 mb-3 grid gap-0.5 border-l-2 border-line pl-4">
+                    {n.children.map((c) => (
+                      <li key={c.href}>
+                        <a href={c.href} onClick={close} className="block py-1.5 text-[14.5px] text-body hover:text-brand">
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

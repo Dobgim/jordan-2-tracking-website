@@ -118,10 +118,10 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} TheJordans. All Rights Reserved.</p>
           <ul className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {footer.legal.map((item, i) => (
-              <li key={item} className="flex items-center gap-3">
+              <li key={item.label} className="flex items-center gap-3">
                 {i > 0 && <span className="size-1 rounded-full bg-brand" aria-hidden="true" />}
-                <a href="#" onClick={(e) => e.preventDefault()} className="font-heading text-white transition-colors hover:text-brand">
-                  {item}
+                <a href={item.href} className="font-heading text-white transition-colors hover:text-brand">
+                  {item.label}
                 </a>
               </li>
             ))}

@@ -6,6 +6,7 @@ import Overlays from './components/Overlays.jsx';
 import { HelpWidget, ScrollTop } from './components/Floating.jsx';
 import { UIProvider, useUI } from './components/ui.jsx';
 import TrackPage from './pages/TrackPage.jsx';
+import { PoliciesPage, PolicyPage } from './pages/PolicyPages.jsx';
 import { AboutPage, ContactPage, HomePage, NewsDetailPage, NewsPage, NotFoundPage, ServicesPage } from './pages/Pages.jsx';
 import { setNavigator } from './lib/navigation.js';
 import { FESTIVE, Snowfall } from './components/Christmas.jsx';
@@ -67,6 +68,8 @@ export default function App() {
           <Route path="/news/:slug" element={<NewsDetailPage />} />
           <Route path="/track" element={<TrackPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/policies" element={<PoliciesPage />} />
+          <Route path="/policies/:slug" element={<PolicyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Footer />

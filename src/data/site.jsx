@@ -1,3 +1,4 @@
+import { policies } from './policies.jsx';
 /*
  * All of the website's copy, links and images in one place.
  * Edit text here — the components only handle layout.
@@ -27,6 +28,11 @@ export const nav = [
   { label: 'Services', href: '/services' },
   { label: 'News', href: '/news' },
   { label: 'Tracking', href: '/track' },
+  {
+    label: 'Policies',
+    href: '/policies',
+    children: policies.map((p) => ({ label: p.title, href: `/policies/${p.slug}` })),
+  },
   { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -315,7 +321,11 @@ export const footer = {
       { label: 'Consultancy', href: '/contact' },
     ],
   ],
-  legal: ['Terms & Conditions', 'Site Map', 'Return and Refund Policy'],
+  legal: [
+    { label: 'Policies', href: '/policies' },
+    { label: 'Return and Refund Policy', href: '/policies/refunds-claims' },
+    { label: 'Fraud Awareness', href: '/policies/fraud-awareness' },
+  ],
   socials: ['facebook', 'twitter', 'telegram', 'pinterest'],
 };
 

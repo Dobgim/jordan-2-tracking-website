@@ -72,15 +72,27 @@ function MainBar({ sticky = false }) {
         <nav aria-label="Main" className="mr-auto hidden rounded-md xl:ml-[22px] border border-line bg-mist px-4 lg:block">
           <ul className="flex h-[54px] items-center">
             {nav.map((item) => (
-              <li key={item.label}>
+              <li key={item.label} className={item.children ? 'group/sub relative' : undefined}>
                 <a
                   href={item.href}
-                  className={`relative block px-[13px] py-2 font-heading text-[15px] transition-colors hover:text-brand ${
+                  className={`relative flex items-center gap-1 px-[13px] py-2 font-heading text-[15px] transition-colors hover:text-brand ${
                     isActive(item.href, pathname) ? 'text-brand' : 'text-navy'
                   }`}
                 >
                   {item.label}
+                  {item.children && <Icon name="chevronDown" size={13} strokeWidth={2} className="transition-transform group-hover/sub:rotate-180" />}
                 </a>
+                {item.children && (
+                  <ul className="invisible absolute top-full left-0 z-30 mt-2 min-w-[250px] translate-y-2 rounded-lg border border-line bg-white py-2 opacity-0 shadow-xl shadow-navy/10 transition-all duration-300 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100">
+                    {item.children.map((c) => (
+                      <li key={c.href}>
+                        <a href={c.href} className={`block px-5 py-2 text-[14.5px] transition-colors hover:text-brand ${pathname === c.href ? 'text-brand' : 'text-navy'}`}>
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
