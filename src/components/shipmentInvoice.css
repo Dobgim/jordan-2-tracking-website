@@ -373,20 +373,142 @@
   border-radius: 0;
 }
 
-/* Print: only the invoice */
+/* Thermal tracking receipt (hidden on screen unless Preview Receipt is toggled) */
+.srec-print-root {
+  display: none;
+  margin-bottom: 18px;
+}
+.srec-print-root--preview {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f5f6fa;
+  border: 1px solid #e3e4ea;
+}
+.srec {
+  width: 302px;
+  max-width: 100%;
+  background: #fffdf7;
+  color: #111;
+  padding: 20px 18px 22px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(17, 25, 78, 0.1);
+}
+.srec * {
+  box-sizing: border-box;
+}
+.srec p,
+.srec h3,
+.srec h4 {
+  margin: 0;
+}
+.srec-head {
+  text-align: center;
+}
+.srec-company {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.srec-tagline {
+  margin-top: 3px !important;
+  font-size: 11px;
+  color: #333;
+}
+.srec-rule {
+  border: 0;
+  border-top: 1px solid #222;
+  margin: 10px 0;
+}
+.srec-dots {
+  border: 0;
+  border-top: 1.5px dotted #222;
+  margin: 12px 0;
+}
+.srec-title-block {
+  text-align: center;
+  padding: 2px 0;
+}
+.srec-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px !important;
+}
+.srec-label-center {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #333;
+}
+.srec-code {
+  margin-top: 2px !important;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.srec-meta p {
+  margin-bottom: 2px !important;
+  overflow-wrap: anywhere;
+}
+.srec-meta span {
+  font-weight: 600;
+}
+.srec-section h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px !important;
+}
+.srec-section p {
+  overflow-wrap: anywhere;
+}
+.srec-track-note {
+  margin-bottom: 8px !important;
+}
+.srec-track-url {
+  word-break: break-all;
+}
+.srec-foot {
+  text-align: center;
+  font-size: 11.5px;
+  padding-top: 2px;
+}
+
+/* Print: only the thermal tracking receipt */
 @media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
   body * {
-    visibility: hidden;
+    visibility: hidden !important;
   }
-  .sinv,
-  .sinv * {
-    visibility: visible;
+  .srec-print-root,
+  .srec-print-root * {
+    visibility: visible !important;
   }
-  .sinv {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    border: 0;
+  .srec-print-root {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border: 0 !important;
+  }
+  .srec {
+    width: 72mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2mm 1mm;
+    background: #fff;
+    box-shadow: none;
   }
 }
