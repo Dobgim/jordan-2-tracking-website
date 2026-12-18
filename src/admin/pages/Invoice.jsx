@@ -36,6 +36,7 @@ export default function Invoice() {
       {data && (
         <ShipmentInvoice
           shipment={data.shipment}
+          allowReceiptPrint
           company={{
             name: co.company_name,
             address: co.company_address,

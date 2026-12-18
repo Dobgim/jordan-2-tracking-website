@@ -66,7 +66,7 @@ function Party({ label, party = {}, place }) {
 
 export const trackUrlFor = (code) => `${window.location.origin}/track?code=${encodeURIComponent(code)}`;
 
-export default function ShipmentInvoice({ shipment: s, company = {} }) {
+export default function ShipmentInvoice({ shipment: s, company = {}, allowReceiptPrint = false }) {
   const sheet = useRef(null);
   const [qr, setQr] = useState('');
   const [barcode, setBarcode] = useState('');
@@ -134,7 +134,7 @@ export default function ShipmentInvoice({ shipment: s, company = {} }) {
   const statusKey = (s.status || '').toLowerCase().replace(/\s+/g, '-');
 
   return (
-    <div className="sinv-wrap">
+    <div className={`sinv-wrap${allowReceiptPrint ? ' sinv-wrap--receipt' : ''}`}>
       <div className="sinv-actions">
         <button type="button" className="sinv-btn sinv-btn--primary" onClick={download} disabled={busy}>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -142,78 +142,84 @@ export default function ShipmentInvoice({ shipment: s, company = {} }) {
           </svg>
           {busy ? 'Preparing PDF…' : 'Download invoice (PDF)'}
         </button>
-        <button type="button" className="sinv-btn" onClick={() => window.print()}>
-          Print Receipt
-        </button>
-        <button type="button" className="sinv-btn" onClick={() => setShowReceipt((v) => !v)}>
-          {showReceipt ? 'Hide Receipt Preview' : 'Preview Receipt'}
-        </button>
+        {allowReceiptPrint && (
+          <>
+            <button type="button" className="sinv-btn" onClick={() => window.print()}>
+              Print Receipt
+            </button>
+            <button type="button" className="sinv-btn" onClick={() => setShowReceipt((v) => !v)}>
+              {showReceipt ? 'Hide Receipt Preview' : 'Preview Receipt'}
+            </button>
+          </>
+        )}
       </div>
       {error && <p className="sinv-error">{error}</p>}
 
-      <div className={`srec-print-root${showReceipt ? ' srec-print-root--preview' : ''}`}>
-        <article className="srec" aria-label="Printable tracking receipt">
-          <header className="srec-head">
-            <strong className="srec-company">{companyName.toUpperCase()}</strong>
-            <p className="srec-tagline">Secured • Reliable • On Time</p>
-          </header>
+      {allowReceiptPrint && (
+        <div className={`srec-print-root${showReceipt ? ' srec-print-root--preview' : ''}`}>
+          <article className="srec" aria-label="Printable tracking receipt">
+            <header className="srec-head">
+              <strong className="srec-company">{companyName.toUpperCase()}</strong>
+              <p className="srec-tagline">Secured • Reliable • On Time</p>
+            </header>
 
-          <hr className="srec-rule" />
+            <hr className="srec-rule" />
 
-          <section className="srec-title-block">
-            <h3 className="srec-title">TRACKING RECEIPT</h3>
-            <p className="srec-label-center">TRACKING NUMBER</p>
-            <p className="srec-code">{s.trackingNumber}</p>
-          </section>
+            <section className="srec-title-block">
+              <h3 className="srec-title">TRACKING RECEIPT</h3>
+              <p className="srec-label-center">TRACKING NUMBER</p>
+              <p className="srec-code">{s.trackingNumber}</p>
+            </section>
 
-          <hr className="srec-rule" />
+            <hr className="srec-rule" />
 
-          <section className="srec-meta">
-            <p>
-              <span>Shipping date:</span> {fmtIsoDate(s.departureAt || s.createdAt)}
-            </p>
-            {s.estimatedDelivery && (
+            <section className="srec-meta">
               <p>
-                <span>Delivery date:</span> {fmtIsoDate(s.estimatedDelivery)}
+                <span>Shipping date:</span> {fmtIsoDate(s.departureAt || s.createdAt)}
               </p>
-            )}
-            <p>
-              <span>Item:</span> {itemLabel}
-            </p>
-            <p>
-              <span>INSURANCE:</span> {insuranceLabel}
-            </p>
-          </section>
+              {s.estimatedDelivery && (
+                <p>
+                  <span>Delivery date:</span> {fmtIsoDate(s.estimatedDelivery)}
+                </p>
+              )}
+              <p>
+                <span>Item:</span> {itemLabel}
+              </p>
+              <p>
+                <span>INSURANCE:</span> {insuranceLabel}
+              </p>
+            </section>
 
-          <hr className="srec-dots" />
+            <hr className="srec-dots" />
 
-          <section className="srec-section">
-            <h4>SHIPPER INFORMATION</h4>
-            {shipperLines.length ? shipperLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
-          </section>
+            <section className="srec-section">
+              <h4>SHIPPER INFORMATION</h4>
+              {shipperLines.length ? shipperLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
+            </section>
 
-          <hr className="srec-dots" />
+            <hr className="srec-dots" />
 
-          <section className="srec-section">
-            <h4>RECEIVER INFORMATION</h4>
-            {receiverLines.length ? receiverLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
-          </section>
+            <section className="srec-section">
+              <h4>RECEIVER INFORMATION</h4>
+              {receiverLines.length ? receiverLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
+            </section>
 
-          <hr className="srec-dots" />
+            <hr className="srec-dots" />
 
-          <section className="srec-section">
-            <h4>TRACK YOUR PACKAGE</h4>
-            <p className="srec-track-note">Use the tracking number above to monitor your shipment using the official website below:</p>
-            <p className="srec-track-url">{trackUrl}</p>
-          </section>
+            <section className="srec-section">
+              <h4>TRACK YOUR PACKAGE</h4>
+              <p className="srec-track-note">Use the tracking number above to monitor your shipment using the official website below:</p>
+              <p className="srec-track-url">{trackUrl}</p>
+            </section>
 
-          <hr className="srec-dots" />
+            <hr className="srec-dots" />
 
-          <footer className="srec-foot">
-            <p>Thank you for choosing {companyName.toUpperCase()}</p>
-          </footer>
-        </article>
-      </div>
+            <footer className="srec-foot">
+              <p>Thank you for choosing {companyName.toUpperCase()}</p>
+            </footer>
+          </article>
+        </div>
+      )}
 
       <article className="sinv" ref={sheet} data-invoice-sheet>
         <header className="sinv-top">

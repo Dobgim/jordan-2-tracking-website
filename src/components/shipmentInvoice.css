@@ -479,7 +479,7 @@
   padding-top: 2px;
 }
 
-/* Print: only the thermal tracking receipt */
+/* Print: thermal tracking receipt in admin, or standard invoice on public page */
 @media print {
   @page {
     size: 80mm auto;
@@ -488,11 +488,13 @@
   body * {
     visibility: hidden !important;
   }
-  .srec-print-root,
-  .srec-print-root * {
+  .sinv-wrap--receipt .srec-print-root,
+  .sinv-wrap--receipt .srec-print-root *,
+  .sinv-wrap:not(.sinv-wrap--receipt) .sinv,
+  .sinv-wrap:not(.sinv-wrap--receipt) .sinv * {
     visibility: visible !important;
   }
-  .srec-print-root {
+  .sinv-wrap--receipt .srec-print-root {
     display: block !important;
     position: absolute !important;
     left: 0 !important;
@@ -502,6 +504,13 @@
     padding: 0 !important;
     background: #fff !important;
     border: 0 !important;
+  }
+  .sinv-wrap:not(.sinv-wrap--receipt) .sinv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0;
   }
   .srec {
     width: 72mm;

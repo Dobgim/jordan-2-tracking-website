@@ -8,17 +8,17 @@ export const IMG = (name) => `/images/${name}`;
 
 export const company = {
   name: 'TheJordans',
-  phone: '+1 (651) 394-2445',
-  phoneHref: 'tel:+16513942445',
+  phone: '+1(940)6191617',
+  phoneHref: 'tel:+19406191617',
   email: 'support@thejordanslogistics.com',
   address: '1939 Goldsmith Ln, Ste 233',
   city: 'Louisville, KY 40218, United States',
   addressShort: '1939 Goldsmith Ln, Ste 233, Louisville, KY',
   hours: ['Monday - Saturday: 7.30am - 17.30pm', 'Sunday - Holiday: Closes'],
   // the floating "Track & Help" widget
-  supportPhone: '+1 (651) 394-2445',
-  supportPhoneHref: 'tel:+16513942445',
-  supportSmsHref: 'sms:+16513942445',
+  supportPhone: '+1(940)6191617',
+  supportPhoneHref: 'tel:+19406191617',
+  supportSmsHref: 'sms:+19406191617',
   supportEmail: 'support@thejordanslogistics.com',
 };
 

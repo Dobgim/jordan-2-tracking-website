@@ -555,16 +555,7 @@ export default function TrackPage() {
                 <Label>Tracking number</Label>
                 <h2 className="mt-1 text-[28px] font-semibold tracking-tight">{state.shipment.trackingNumber}</h2>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[13px]">Updated {formatDate(state.shipment.updatedAt, true)} · refreshes automatically</span>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-navy px-4 font-heading text-[13.5px] font-semibold text-white transition-colors hover:bg-brand"
-                >
-                  Print Receipt
-                </button>
-              </div>
+              <span className="text-[13px]">Updated {formatDate(state.shipment.updatedAt, true)} · refreshes automatically</span>
             </header>
             <ShipmentResult
               shipment={state.shipment}
