@@ -22,16 +22,6 @@ const fmtDate = (iso, withTime = false) => {
   });
 };
 
-const fmtIsoDate = (iso) => {
-  if (!iso) return '—';
-  const d = new Date(iso.length === 10 ? iso + 'T00:00:00' : iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-};
-
 /** Code 128 barcode of the tracking number, as a PNG data URL. */
 function barcodeFor(code) {
   try {
@@ -65,6 +55,35 @@ function Party({ label, party = {}, place }) {
   );
 }
 
+const toDate = (iso) => {
+  if (!iso) return null;
+  const d = new Date(iso.length === 10 ? iso + 'T00:00:00' : iso);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+/** "street, suite, City, ST ZIP" -> ["street, suite", "City, ST ZIP"] for the receipt header. */
+const splitAddress = (addr) => {
+  if (!addr) return null;
+  const lines = addr.split(/\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length > 1) return lines;
+  const parts = addr.split(',').map((p) => p.trim()).filter((p) => p && !/^united states$/i.test(p));
+  if (parts.length <= 2) return [parts.join(', ')];
+  return [parts.slice(0, -2).join(', '), parts.slice(-2).join(', ')];
+};
+const pad2 = (n) => String(n).padStart(2, '0');
+const fmtUsDate = (iso) => {
+  const d = toDate(iso);
+  return d ? `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}/${d.getFullYear()}` : '';
+};
+const fmtWeekdayDate = (iso) => {
+  const d = toDate(iso);
+  return d ? `${d.toLocaleDateString('en-US', { weekday: 'short' })} ${fmtUsDate(iso)}` : '—';
+};
+const fmtTime = (iso) => {
+  const d = toDate(iso);
+  if (!d || iso.length === 10) return '';
+  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+};
+
 export const trackUrlFor = (code) => `${window.location.origin}/track?code=${encodeURIComponent(code)}`;
 
 export default function ShipmentInvoice({ shipment: s, company = {}, allowReceiptPrint = false }) {
@@ -76,14 +95,11 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
   const [showReceipt, setShowReceipt] = useState(false);
   const trackUrl = trackUrlFor(s.trackingNumber);
   const companyName = company.name || 'TheJordans Logistics & Freight';
-  const isInsured = Boolean(s.insured) || /insur/i.test(String(s.service || ''));
-  const insuranceLabel = isInsured ? 'Insured' : 'not yet Insured';
-  const itemLabel = s.packageDescription || s.pieceType || s.freightType || 'Parcel';
-  const receiptAddress = company.address || `${siteCompany.address}, ${siteCompany.city}`;
+  const receiptAddressLines = splitAddress(company.address) || [siteCompany.address, siteCompany.city.replace(/,\s*United States$/i, '')];
+  const acceptedAt = s.departureAt || s.createdAt;
+  const websiteHost = (company.website || window.location.host).replace(/^https?:\/\//, '').replace(/\/$/, '');
   const receiptPhone = company.phone || siteCompany.phone;
   const receiptEmail = company.email || siteCompany.email;
-  const shipperLines = [s.sender?.name, s.sender?.address || s.origin, s.sender?.phone, s.sender?.email].filter(Boolean);
-  const receiverLines = [s.receiver?.name, s.receiver?.address || s.destination, s.receiver?.phone, s.receiver?.email].filter(Boolean);
 
   useEffect(() => {
     QRCode.toDataURL(trackUrl, { width: 360, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#11194E', light: '#FFFFFF' } })
@@ -164,73 +180,89 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
           <article className="srec" aria-label="Printable tracking receipt">
             <header className="srec-head">
               <img className="srec-logo" src="/images/logo.webp" alt={companyName} />
-              <strong className="srec-company">{companyName}</strong>
-              <p className="srec-contact">{receiptAddress}</p>
-              <p className="srec-contact">Tel: {receiptPhone}</p>
-              {receiptEmail && <p className="srec-contact">{receiptEmail}</p>}
+              <p className="srec-company">{companyName.toUpperCase()}</p>
+              {receiptAddressLines.map((line) => (
+                <p key={line}>{line.toUpperCase()}</p>
+              ))}
+              <p>{receiptPhone}</p>
             </header>
 
-            <hr className="srec-rule" />
+            <div className="srec-row srec-when">
+              <span>{fmtUsDate(acceptedAt)}</span>
+              <span>{fmtTime(acceptedAt)}</span>
+            </div>
 
-            <section className="srec-title-block">
-              <h3 className="srec-title">TRACKING RECEIPT</h3>
-              <p className="srec-label-center">TRACKING NUMBER</p>
-              <p className="srec-code">{s.trackingNumber}</p>
-            </section>
+            <div className="srec-cols srec-cols--head">
+              <span>Product</span>
+              <span>Qty</span>
+              <span>
+                Unit
+                <br />
+                Price
+              </span>
+              <span>Price</span>
+            </div>
 
-            <hr className="srec-rule" />
+            <div className="srec-item">
+              <div className="srec-cols">
+                <span>Prepaid Mail</span>
+                <span>1</span>
+                <span />
+                <span>$0.00</span>
+              </div>
+              <div className="srec-item-body">
+                {s.destination && <p>{s.destination}</p>}
+                {s.weight && <p>Weight: {s.weight}</p>}
+                <p>Acceptance Date:</p>
+                <p className="srec-indent">{fmtWeekdayDate(acceptedAt)}</p>
+                <p>Tracking #:</p>
+                <p className="srec-indent srec-track">{s.trackingNumber}</p>
+              </div>
+            </div>
 
-            <section className="srec-meta">
+            <div className="srec-total">
+              <div className="srec-row">
+                <span />
+                <span>$0.00</span>
+              </div>
+              <div className="srec-row">
+                <span>Grand Total:</span>
+                <span />
+              </div>
+            </div>
+
+            <div className="srec-notes">
               <p>
-                <span>Shipping date:</span> {fmtIsoDate(s.departureAt || s.createdAt)}
-              </p>
-              {s.estimatedDelivery && (
-                <p>
-                  <span>Delivery date:</span> {fmtIsoDate(s.estimatedDelivery)}
-                </p>
-              )}
-              <p>
-                <span>Item:</span> {itemLabel}
+                Visit {websiteHost} to get the latest status of your tracking number, or call {receiptPhone}.
               </p>
               <p>
-                <span>INSURANCE:</span> {insuranceLabel}
+                Track your Packages
+                <br />
+                Live on the map, FREE @
+                <br />
+                {trackUrl}
               </p>
-            </section>
-
-            <hr className="srec-dots" />
-
-            <section className="srec-section">
-              <h4>SHIPPER INFORMATION</h4>
-              {shipperLines.length ? shipperLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
-            </section>
-
-            <hr className="srec-dots" />
-
-            <section className="srec-section">
-              <h4>RECEIVER INFORMATION</h4>
-              {receiverLines.length ? receiverLines.map((line, idx) => <p key={idx}>{line}</p>) : <p>—</p>}
-            </section>
-
-            <hr className="srec-dots" />
-
-            <section className="srec-scan">
+              <p>
+                All sales final on shipping and postage.
+                <br />
+                Refunds for guaranteed services only.
+                <br />
+                Thank you for your business.
+              </p>
+              <p>
+                Tell us about your experience.
+                <br />
+                Email: {receiptEmail}
+                <br />
+                or scan this code with your mobile device,
+              </p>
               {qr ? <img className="srec-qr" src={qr} alt={`QR code for tracking ${s.trackingNumber}`} /> : <span className="srec-qr srec-qr--ph" />}
-              <strong>Scan to track your shipment</strong>
-              <p>Point your phone camera at the QR code to follow {s.trackingNumber} live on the map.</p>
-              <code>{trackUrl}</code>
-              {barcode && (
-                <div className="srec-barcode">
-                  <img src={barcode} alt={`Barcode ${s.trackingNumber}`} />
-                  <span>{s.trackingNumber}</span>
-                </div>
-              )}
-            </section>
+              <p>or call {receiptPhone}.</p>
+            </div>
 
             <footer className="srec-foot">
-              <p>
-                Thank you for shipping with <strong>{companyName}</strong>.
-              </p>
-              <p>{[receiptPhone, receiptEmail].filter(Boolean).join(' · ')}</p>
+              <p>Receipt #: {s.invoiceNumber || s.trackingNumber}</p>
+              <p>Clerk: 01</p>
             </footer>
           </article>
         </div>
