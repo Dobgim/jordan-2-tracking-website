@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import JsBarcode from 'jsbarcode';
+import { company as siteCompany } from '../data/site.jsx';
 import './shipmentInvoice.css';
 
 /*
@@ -78,6 +79,9 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
   const isInsured = Boolean(s.insured) || /insur/i.test(String(s.service || ''));
   const insuranceLabel = isInsured ? 'Insured' : 'not yet Insured';
   const itemLabel = s.packageDescription || s.pieceType || s.freightType || 'Parcel';
+  const receiptAddress = company.address || `${siteCompany.address}, ${siteCompany.city}`;
+  const receiptPhone = company.phone || siteCompany.phone;
+  const receiptEmail = company.email || siteCompany.email;
   const shipperLines = [s.sender?.name, s.sender?.address || s.origin, s.sender?.phone, s.sender?.email].filter(Boolean);
   const receiverLines = [s.receiver?.name, s.receiver?.address || s.destination, s.receiver?.phone, s.receiver?.email].filter(Boolean);
 
@@ -159,8 +163,11 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
         <div className={`srec-print-root${showReceipt ? ' srec-print-root--preview' : ''}`}>
           <article className="srec" aria-label="Printable tracking receipt">
             <header className="srec-head">
-              <strong className="srec-company">{companyName.toUpperCase()}</strong>
-              <p className="srec-tagline">Secured • Reliable • On Time</p>
+              <img className="srec-logo" src="/images/logo.webp" alt={companyName} />
+              <strong className="srec-company">{companyName}</strong>
+              <p className="srec-contact">{receiptAddress}</p>
+              <p className="srec-contact">Tel: {receiptPhone}</p>
+              {receiptEmail && <p className="srec-contact">{receiptEmail}</p>}
             </header>
 
             <hr className="srec-rule" />
@@ -206,16 +213,24 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
 
             <hr className="srec-dots" />
 
-            <section className="srec-section">
-              <h4>TRACK YOUR PACKAGE</h4>
-              <p className="srec-track-note">Use the tracking number above to monitor your shipment using the official website below:</p>
-              <p className="srec-track-url">{trackUrl}</p>
+            <section className="srec-scan">
+              {qr ? <img className="srec-qr" src={qr} alt={`QR code for tracking ${s.trackingNumber}`} /> : <span className="srec-qr srec-qr--ph" />}
+              <strong>Scan to track your shipment</strong>
+              <p>Point your phone camera at the QR code to follow {s.trackingNumber} live on the map.</p>
+              <code>{trackUrl}</code>
+              {barcode && (
+                <div className="srec-barcode">
+                  <img src={barcode} alt={`Barcode ${s.trackingNumber}`} />
+                  <span>{s.trackingNumber}</span>
+                </div>
+              )}
             </section>
 
-            <hr className="srec-dots" />
-
             <footer className="srec-foot">
-              <p>Thank you for choosing {companyName.toUpperCase()}</p>
+              <p>
+                Thank you for shipping with <strong>{companyName}</strong>.
+              </p>
+              <p>{[receiptPhone, receiptEmail].filter(Boolean).join(' · ')}</p>
             </footer>
           </article>
         </div>
