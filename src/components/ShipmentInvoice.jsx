@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import JsBarcode from 'jsbarcode';
 import { company as siteCompany } from '../data/site.jsx';
+import { computeInvoice } from '../admin/invoice.js';
 import './shipmentInvoice.css';
 
 /*
@@ -97,7 +98,17 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
   const companyName = company.name || 'TheJordans Logistics & Freight';
   const receiptAddressLines = splitAddress(company.address) || [siteCompany.address, siteCompany.city.replace(/,\s*United States$/i, '')];
   const acceptedAt = s.departureAt || s.createdAt;
-  const websiteHost = (company.website || window.location.host).replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const websiteHost = (company.website || 'thejordanslogistics.com').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+  const receiptInvoice = computeInvoice(s.invoice || {});
+  const receiptCurrency = s.invoice?.currency || 'USD';
+  const receiptItem = receiptInvoice.items[0];
+  const money = (v) => {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: receiptCurrency }).format(v || 0);
+    } catch {
+      return `${receiptCurrency} ${Number(v || 0).toFixed(2)}`;
+    }
+  };
   const receiptPhone = company.phone || siteCompany.phone;
   const receiptEmail = company.email || siteCompany.email;
 
@@ -206,9 +217,9 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
             <div className="srec-item">
               <div className="srec-cols">
                 <span>Prepaid Mail</span>
-                <span>1</span>
-                <span />
-                <span>$0.00</span>
+                <span>{receiptItem ? receiptItem.quantity : 1}</span>
+                <span>{receiptItem && receiptItem.quantity > 1 ? money(receiptItem.unitPrice) : ''}</span>
+                <span>{money(receiptItem?.amount)}</span>
               </div>
               <div className="srec-item-body">
                 {s.destination && <p>{s.destination}</p>}
@@ -223,7 +234,7 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
             <div className="srec-total">
               <div className="srec-row">
                 <span />
-                <span>$0.00</span>
+                <span>{money(receiptInvoice.total)}</span>
               </div>
               <div className="srec-row">
                 <span>Grand Total:</span>
@@ -233,7 +244,7 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
 
             <div className="srec-notes">
               <p>
-                Visit {websiteHost} to get the latest status of your tracking number, or call {receiptPhone}.
+                Enter your tracking number at {websiteHost.toUpperCase()} to get the latest status. You may also visit {websiteHost} Tracking or call {receiptPhone}.
               </p>
               <p>
                 Track your Packages

@@ -428,7 +428,7 @@
 }
 .srec-cols {
   display: grid;
-  grid-template-columns: 1fr 34px 54px 52px;
+  grid-template-columns: 1fr 24px 56px 80px;
   align-items: end;
   gap: 4px;
 }

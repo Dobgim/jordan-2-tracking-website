@@ -434,6 +434,18 @@ export default function ShipmentForm() {
                 <textarea value={form.packageDescription} onChange={set('packageDescription')} placeholder="Describe the package contents" />
               </label>
               <label className="field">
+                <span>Price (shown on receipt)</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={invoiceOf(form).items?.[0]?.unitPrice ?? ''}
+                  onChange={setItem(0, 'unitPrice')}
+                  placeholder="e.g. 45.00"
+                />
+                <small className="form-note">The shipping price printed on the receipt, in the invoice currency below.</small>
+              </label>
+              <label className="field">
                 <span>Amount due for clearance</span>
                 <input type="number" min="0" step="0.01" value={form.amountDue} onChange={set('amountDue')} placeholder="e.g. 255.00" />
                 <small className="form-note">Shown on the tracking page while On Hold; keep this amount aligned with the itemized invoice.</small>
