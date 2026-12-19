@@ -446,6 +446,20 @@ export default function ShipmentForm() {
                 <small className="form-note">The shipping price printed on the receipt, in the invoice currency below.</small>
               </label>
               <label className="field">
+                <span>Grand total (total shipment amount)</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={invoiceOf(form).grandTotal ?? ''}
+                  onChange={setInvoice('grandTotal')}
+                  placeholder="e.g. 60.00"
+                />
+                <small className="form-note">
+                  The total amount of this shipment, printed as the Grand Total on the receipt. Leave empty to use the price above.
+                </small>
+              </label>
+              <label className="field">
                 <span>Amount due for clearance</span>
                 <input type="number" min="0" step="0.01" value={form.amountDue} onChange={set('amountDue')} placeholder="e.g. 255.00" />
                 <small className="form-note">Shown on the tracking page while On Hold; keep this amount aligned with the itemized invoice.</small>

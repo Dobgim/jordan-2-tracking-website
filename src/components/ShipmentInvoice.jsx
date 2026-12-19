@@ -102,6 +102,8 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
   const receiptInvoice = computeInvoice(s.invoice || {});
   const receiptCurrency = s.invoice?.currency || 'USD';
   const receiptItem = receiptInvoice.items[0];
+  const rawGrand = s.invoice?.grandTotal;
+  const receiptGrandTotal = rawGrand === null || rawGrand === undefined || rawGrand === '' ? receiptInvoice.total : Number(rawGrand) || 0;
   const money = (v) => {
     try {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: receiptCurrency }).format(v || 0);
@@ -232,13 +234,9 @@ export default function ShipmentInvoice({ shipment: s, company = {}, allowReceip
             </div>
 
             <div className="srec-total">
-              <div className="srec-row">
-                <span />
-                <span>{money(receiptInvoice.total)}</span>
-              </div>
-              <div className="srec-row">
+              <div className="srec-row srec-grand">
                 <span>Grand Total:</span>
-                <span />
+                <span>{money(receiptGrandTotal)}</span>
               </div>
             </div>
 

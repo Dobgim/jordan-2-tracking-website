@@ -45,6 +45,7 @@ export function normaliseInvoice(inv = {}) {
     taxRate: n(inv.taxRate),
     discount: n(inv.discount),
     amountPaid: n(inv.amountPaid),
+    grandTotal: inv.grandTotal === '' || inv.grandTotal === null || inv.grandTotal === undefined ? null : n(inv.grandTotal),
     paymentMethod: String(inv.paymentMethod || '').trim(),
     dueDate: inv.dueDate || null,
     notes: String(inv.notes || '').trim(),
