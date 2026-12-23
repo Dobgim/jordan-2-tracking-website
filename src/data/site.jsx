@@ -19,6 +19,8 @@ export const company = {
   supportPhone: '+1(940)6191617',
   supportPhoneHref: 'tel:+19406191617',
   supportSmsHref: 'sms:+19406191617',
+  // WhatsApp chat for the "Track & Help" widget (number without + or spaces)
+  supportWhatsappHref: 'https://wa.me/19406191617?text=' + encodeURIComponent('Hello TheJordans, I need help with my shipment.'),
   supportEmail: 'support@thejordanslogistics.com',
 };
 

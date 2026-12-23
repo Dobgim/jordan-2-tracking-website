@@ -71,7 +71,7 @@ export function HelpWidget() {
         openTawkChat();
       },
     },
-    { href: company.supportSmsHref, icon: 'message', color: 'text-navy', title: 'Message Us', sub: company.supportPhone },
+    { href: company.supportWhatsappHref, icon: 'whatsapp', color: 'text-[#25D366]', title: 'WhatsApp Us', sub: company.supportPhone, external: true },
     { href: `mailto:${company.supportEmail}`, icon: 'mail', color: 'text-navy', title: 'Email Us', sub: 'We reply within a few hours' },
   ];
 
